@@ -1,3 +1,16 @@
+# PrimeGuard V3.1 — Mathematical Laboratory
+
+**New browser laboratory:** Python FastAPI + dependency-free HTML/CSS/JS, interactive Miller–Rabin and Jacobi traces, Carmichael experiment, benchmark, JSON/CSV exports.
+
+```powershell
+python -m pip install -r requirements-lab.txt
+python -m uvicorn api.main:app --host 127.0.0.1 --port 8000
+```
+
+Open http://127.0.0.1:8000/lab/ . See [V3.1 release notes and validation limits](docs/V31_RELEASE.md). Existing React and Streamlit clients are retained below.
+
+---
+
 # PrimeGuard — ehtimollikka asoslangan tublikni tekshirish
 
 **Loyiha mavzusi:** «Sonlarni tublikka tekshiruvchi ehtimollikka asoslangan algoritmlarning kompleks dasturiy ta'minotini ishlab chiqish».
