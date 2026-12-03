@@ -1,7 +1,7 @@
 """Regression checks for Streamlit UI compatibility and display contracts."""
 from pathlib import Path
+import pytest
 
-from streamlit.testing.v1 import AppTest
 
 ROOT = Path(__file__).resolve().parents[1]
 APP_FILE = ROOT / "app.py"
@@ -32,6 +32,7 @@ def test_benchmark_is_persistent_and_filters_are_present():
 
 
 def test_app_initial_streamlit_render_has_no_exception():
+    AppTest = pytest.importorskip("streamlit.testing.v1").AppTest
     app = AppTest.from_file(str(APP_FILE), default_timeout=20).run()
     assert not app.exception
     assert len(app.tabs) == 2

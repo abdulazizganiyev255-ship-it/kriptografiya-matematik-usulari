@@ -28,7 +28,7 @@ MAX_DIGITS = 2048
 app = FastAPI(
     title="PrimeGuard Mathematical API",
     description="Akademik ehtimoliy tublik tekshiruvlari uchun Python API.",
-    version="2.0.0",
+    version="3.1.0",
 )
 app.add_middleware(
     CORSMiddleware,
@@ -56,10 +56,10 @@ class RoundModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
     round_idx: Annotated[int, Field(strict=True, ge=1, le=64)]
     witness_a: str = Field(min_length=1, max_length=2048)
-    expression: str = Field(max_length=4096)
-    computed_value: str = Field(max_length=4096)
+    expression: str = Field(max_length=16384)
+    computed_value: str = Field(max_length=16384)
     passed: bool
-    note: str = Field(max_length=4096)
+    note: str = Field(max_length=16384)
 
 
 class TraceRequest(BaseModel):
@@ -124,13 +124,13 @@ def inspect_number(n: int, k: int) -> dict:
     reference = is_prime_deterministic_64(n) if n < 2**64 else None
     if proven_composite or reference is False:
         verdict = "composite"
-        explanation = "Murakkablik guvohi yoki deterministik etalon topildi."
+        explanation = "Dastlabki bo‘linish, murakkablik guvohi yoki deterministik etalon sonning murakkabligini tasdiqladi."
     elif reference is True:
         verdict = "verified_prime"
-        explanation = "64-bitli diapazonda deterministik etalon tublikni tasdiqladi."
+        explanation = "64 bitdan oshmagan sonlar uchun deterministik etalon tublikni tasdiqladi."
     else:
         verdict = "probably_prime"
-        explanation = "Raundlar sinovdan o'tdi; bu matematik tublik isboti emas."
+        explanation = "Barcha bajarilgan raundlar sinovdan o‘tdi; bu tublikning matematik isboti emas."
     return {
         "n": str(n),
         "bit_length": n.bit_length(),
@@ -208,3 +208,9 @@ def benchmark(payload: BenchmarkRequest) -> dict:
     except (ValueError, RuntimeError) as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     return {"rows": frame.to_dict(orient="records"), "config": payload.model_dump()}
+
+# Dependency-free browser laboratory; existing React client remains available.
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
+
+app.mount('/lab', StaticFiles(directory=Path(__file__).resolve().parents[1] / 'laboratory', html=True), name='laboratory')

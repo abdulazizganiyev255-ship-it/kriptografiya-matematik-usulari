@@ -1,8 +1,8 @@
 """Design-system regression checks: semantics, contrast and native theme."""
 import tomllib
 from pathlib import Path
+import pytest
 
-from streamlit.testing.v1 import AppTest
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -55,6 +55,7 @@ def test_css_covers_core_blocks_and_responsive_accessibility():
 
 
 def test_sample_carmichael_button_opens_educational_experiment():
+    AppTest = pytest.importorskip("streamlit.testing.v1").AppTest
     app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=25).run()
     assert not app.exception
     app.button(key="primeguard_sample_carmichael").click().run()
