@@ -3,7 +3,6 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
-from streamlit.testing.v1 import AppTest
 
 import core.witness as witness
 from analytics.round_explainer import build_round_trace
@@ -77,6 +76,7 @@ def test_trace_rejects_unsupported_inputs(monkeypatch):
 
 
 def test_streamlit_reuses_sampled_bases_after_navigation():
+    AppTest = pytest.importorskip("streamlit.testing.v1").AppTest
     app_path = Path(__file__).resolve().parents[1] / "app.py"
     app = AppTest.from_file(str(app_path), default_timeout=30).run()
     assert not app.exception
@@ -99,6 +99,7 @@ def test_streamlit_reuses_sampled_bases_after_navigation():
 
 
 def test_carmichael_navigator_persists_original_witnesses():
+    AppTest = pytest.importorskip("streamlit.testing.v1").AppTest
     app_path = Path(__file__).resolve().parents[1] / "app.py"
     app = AppTest.from_file(str(app_path), default_timeout=30).run()
     app.toggle(key="primeguard_show_carmichael").set_value(True).run()
