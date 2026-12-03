@@ -6,6 +6,7 @@ whether its conclusion agrees with the original algorithm's recorded round.
 """
 from dataclasses import dataclass
 
+from analytics.jacobi_trace import jacobi_trace
 from core.models import RoundLog
 from core.number_theory import gcd, jacobi_symbol
 
@@ -111,6 +112,14 @@ def build_round_trace(algorithm: str, n: int, log: RoundLog) -> RoundTrace:
 
     if algorithm == "Solovay-Strassen":
         j = jacobi_symbol(a, n)
+        traced_j, transformations, jacobi_truncated = jacobi_trace(a, n)
+        if traced_j != j:
+            raise ValueError("Yakobi hisoblash izlari mos kelmadi")
+        for title, value, explanation in transformations:
+            add(title, r"J = \left(\frac{a}{n}\right)", value, explanation)
+        if jacobi_truncated:
+            add("Yakobi: qisqartirilgan iz", r"J = \left(\frac{a}{n}\right)",
+                "Dastlabki 32 o‘zgarish ko‘rsatildi", "Qolgan o‘zgarishlar hisoblashda bajarildi.")
         j_mod = j % n
         value = pow(a, (n - 1) // 2, n)
         add(
