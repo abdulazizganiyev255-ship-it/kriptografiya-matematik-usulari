@@ -9,3 +9,6 @@
 
 /* V4.4 — simplified check workspace, no empty matching-panel stretch. */
 .lab-grid{align-items:start}.controls #run-check{margin-top:24px}.evidence{min-height:0}.evidence-footer{margin-top:14px;padding-top:0}
+
+/* V4.5 — present the measured result first, preserve full data on demand. */
+.bench-insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:16px 0 20px}.bench-insight{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:5px;min-width:0}.bench-insight strong{font-size:16px;overflow-wrap:anywhere}.bench-insight-time{font-size:22px;font-weight:650;color:var(--accent);font-variant-numeric:tabular-nums}.bench-guide{margin-top:12px}.bench-details{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}.bench-details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:650;color:var(--accent)}.bench-details summary::after{content:'+';font-size:22px}.bench-details[open] summary::after{content:'−'}.bench-details summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
