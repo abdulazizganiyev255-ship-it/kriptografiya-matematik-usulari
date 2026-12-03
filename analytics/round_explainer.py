@@ -116,8 +116,14 @@ def build_round_trace(algorithm: str, n: int, log: RoundLog) -> RoundTrace:
         if traced_j != j:
             raise ValueError("Yakobi hisoblash izlari mos kelmadi")
         for title, value, explanation in transformations:
-            add(title, r"J = \left(\frac{a}{n}\right)", value, explanation)
+            formula = (
+                r"a = 2^t b, \quad \left(\frac{a}{n}\right) = \left(\frac{2}{n}\right)^t \left(\frac{b}{n}\right)"
+                if title.startswith("Yakobi: 2") else
+                r"\left(\frac{a}{n}\right) = \pm \left(\frac{n \bmod a}{a}\right)"
+            )
+            add(title, formula, value, explanation)
         if jacobi_truncated:
+            truncated = True
             add("Yakobi: qisqartirilgan iz", r"J = \left(\frac{a}{n}\right)",
                 "Dastlabki 32 o‘zgarish ko‘rsatildi", "Qolgan o‘zgarishlar hisoblashda bajarildi.")
         j_mod = j % n
@@ -126,7 +132,7 @@ def build_round_trace(algorithm: str, n: int, log: RoundLog) -> RoundTrace:
             "Yakobi belgisini hisoblash",
             r"J = \left(\frac{a}{n}\right), \quad J_n = J \bmod n",
             f"J = {j}; J mod n = {j_mod}",
-            "Yakobi belgisi -1, 0 yoki 1 bo'lishi mumkin.",
+            "Yakobi belgisi −1, 0 yoki 1 bo‘lishi mumkin. EKUB = 1 bo‘lgani uchun bu raundda faqat −1 yoki 1 chiqadi; −1 modul n bo‘yicha n − 1 ga teng.",
         )
         add(
             "Eyler darajasini hisoblash",
