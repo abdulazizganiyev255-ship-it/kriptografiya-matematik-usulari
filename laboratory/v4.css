@@ -6,3 +6,6 @@
 
 /* V4.3 — final layout balance, focus and reading comfort. */
 .lab-grid{align-items:stretch}.controls textarea{height:84px;min-height:76px}.evidence-footer{margin-top:auto;padding-top:14px}.formula:focus-visible,.table-scroll:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.algo-details{line-height:1.55}.number-result{line-height:1.6}.table-scroll th{font-size:13px}.table-scroll td{line-height:1.5}.table-scroll tbody tr:nth-child(even){background:#f5f7f1}@media(max-width:850px){.lab-grid{align-items:start}.evidence-footer{margin-top:14px;padding-top:0}}
+
+/* V4.4 — simplified check workspace, no empty matching-panel stretch. */
+.lab-grid{align-items:start}.controls #run-check{margin-top:24px}.evidence{min-height:0}.evidence-footer{margin-top:14px;padding-top:0}
